@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 环境变量（含 API Key，切勿提交）
+.env
+
+# 向量数据库（本地数据，不提交）
+chroma_db/
+
+# 上传的数据
+data/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Debug / Log
+debug_*.py
+*.log

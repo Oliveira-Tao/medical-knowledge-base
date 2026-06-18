@@ -1,0 +1,85 @@
+/* ============================================================
+   Medical Knowledge Base - Shared Styles
+   ============================================================ */
+
+:root {
+  --bg: #0a0f1a;
+  --surface: rgba(14, 20, 34, 0.92);
+  --accent: #4da8da;
+  --accent2: #2eccbf;
+  --text: #e0e8f0;
+  --text-dim: #7a8a9a;
+  --border: rgba(77, 168, 218, 0.18);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Selection */
+::selection {
+  background: rgba(46, 204, 191, 0.3);
+  color: #fff;
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
+/* Transition helpers */
+.fade-in {
+  animation: fadeIn .5s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Toast notifications */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 100;
+  animation: toastIn .4s ease, toastOut .4s ease 3s forwards;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+.toast.success {
+  background: rgba(46, 204, 191, 0.2);
+  border: 1px solid rgba(46, 204, 191, 0.3);
+  color: var(--accent2);
+}
+.toast.error {
+  background: rgba(231, 76, 139, 0.2);
+  border: 1px solid rgba(231, 76, 139, 0.3);
+  color: #e74c8b;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to   { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+}

@@ -15,6 +15,10 @@ chroma_db/
 # 上传的数据
 data/
 
+# Local migration backups and model cache
+.local_backups/
+.model_cache/
+
 # IDE
 .vs/
 .vscode/
